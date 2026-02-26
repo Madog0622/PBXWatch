@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: freepbx
+      POSTGRES_PASSWORD: freepbx
+      POSTGRES_DB: freepbx_monitor
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: ./services/api
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4000
+      DATABASE_URL: postgresql://freepbx:freepbx@db:5432/freepbx_monitor
+      JWT_SECRET: change-me
+      ENCRYPTION_KEY: change-me-base64
+    ports:
+      - "4000:4000"
+    depends_on:
+      - db
+
+volumes:
+  db_data:

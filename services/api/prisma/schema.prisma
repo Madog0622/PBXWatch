@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String          @id @default(cuid())
+  email        String          @unique
+  passwordHash String
+  createdAt    DateTime        @default(now())
+  pbxConfigs   PbxConnection[]
+}
+
+model PbxConnection {
+  id          String   @id @default(cuid())
+  userId      String
+  name        String
+  host        String
+  port        Int      @default(22)
+  username    String
+  passwordEnc String
+  pairingCode String?  @db.VarChar(32)
+  pairingExpiresAt DateTime?
+  pairedAt    DateTime?
+  agentTokenHash String?
+  agentLastSeen DateTime?
+  agentVersion String?
+  agentName   String?
+  agentIp     String?
+  statusJson  Json?
+  trunksJson  Json?
+  sipsJson    Json?
+  callsJson   Json?
+  extensionsJson Json?
+  recordingsJson Json?
+  alertsJson  Json?
+  queuesJson  Json?
+  extraJson   Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+}

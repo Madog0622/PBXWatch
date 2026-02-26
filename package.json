@@ -1,0 +1,10 @@
+{
+  "name": "freepbx-monitor",
+  "private": true,
+  "workspaces": [
+    "services/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace services/api run dev"
+  }
+}
